@@ -1,0 +1,585 @@
+/* 4 套模板 — 黑白调性,中式留白
+   1. 空山 — 极简留白,随笔/散文
+   2. 留白 — 雨后午后明亮版志怪
+   3. 方寸 — 卡片分段,教程/工具
+   4. 凉夜志怪 — 深色,墨绿系,夏夜鬼故事
+*/
+
+/* ========== 公共 ========== */
+.tpl-doc {
+  font-family: var(--doc-body-font);
+  font-size: var(--doc-body-size);
+  line-height: var(--doc-body-lh);
+  color: var(--doc-body-color);
+  background: var(--doc-bg);
+  padding: var(--doc-padding);
+  letter-spacing: var(--doc-body-tracking, 0.02em);
+  font-weight: var(--doc-body-weight, 400);
+}
+.tpl-doc h1, .tpl-doc h2, .tpl-doc h3 {
+  font-family: var(--doc-heading-font);
+  color: var(--doc-heading-color);
+  font-weight: var(--doc-heading-weight, 600);
+  line-height: 1.35;
+  letter-spacing: var(--doc-heading-tracking, 0);
+}
+.tpl-doc h1 { font-size: var(--doc-h1-size); margin: var(--doc-h1-mt) 0 var(--doc-h1-mb); }
+.tpl-doc h2 { font-size: var(--doc-h2-size); margin: var(--doc-h2-mt) 0 var(--doc-h2-mb); }
+.tpl-doc h3 { font-size: var(--doc-h3-size); margin: var(--doc-h3-mt) 0 var(--doc-h3-mb); }
+.tpl-doc p { margin: 0 0 var(--doc-para-mb); }
+.tpl-doc a { color: var(--doc-link-color); text-decoration: var(--doc-link-decoration, underline); text-underline-offset: 3px; }
+.tpl-doc strong { color: var(--doc-strong-color, inherit); font-weight: 600; }
+.tpl-doc code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--doc-code-bg);
+  color: var(--doc-code-color);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+.tpl-doc blockquote {
+  margin: var(--doc-quote-m) 0;
+  padding: var(--doc-quote-p);
+  background: var(--doc-quote-bg, transparent);
+  border-left: var(--doc-quote-border, none);
+  color: var(--doc-quote-color, inherit);
+  font-style: var(--doc-quote-style, normal);
+  font-family: var(--doc-quote-font, inherit);
+}
+.tpl-doc ul, .tpl-doc ol { margin: 0 0 var(--doc-para-mb); padding-left: 1.5em; }
+.tpl-doc li { margin-bottom: var(--doc-li-mb, 6px); }
+.tpl-doc hr { border: none; margin: var(--doc-hr-m, 32px 0); text-align: center; }
+
+.tpl-doc .tpl-callout {
+  margin: 18px 0;
+  padding: 14px 18px;
+  border-left: 2px solid;
+  font-size: 0.94em;
+  line-height: 1.7;
+}
+.tpl-doc .tpl-callout-info { background: var(--doc-info-bg); border-color: var(--doc-info-border); color: var(--doc-info-color); }
+.tpl-doc .tpl-callout-tip  { background: var(--doc-tip-bg);  border-color: var(--doc-tip-border);  color: var(--doc-tip-color); }
+.tpl-doc .tpl-callout-warn { background: var(--doc-warn-bg); border-color: var(--doc-warn-border); color: var(--doc-warn-color); }
+.tpl-doc .tpl-callout-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 1px;
+  font-size: 0.92em;
+}
+
+/* 脚注 [n] */
+.tpl-doc .tpl-fn {
+  font-size: 0.78em;
+  color: var(--doc-fn-color);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+  vertical-align: super;
+  line-height: 0;
+  padding: 0 1px;
+}
+.tpl-doc .tpl-fn:hover { color: var(--doc-link-color); }
+
+.tpl-doc .tpl-refs {
+  margin-top: var(--doc-refs-mt, 44px);
+  padding-top: 20px;
+  border-top: 1px solid var(--doc-refs-border, currentColor);
+  font-size: 0.85em;
+  color: var(--doc-fn-color);
+}
+.tpl-doc .tpl-refs h4 {
+  font-family: var(--doc-heading-font);
+  font-size: 0.95em;
+  margin: 0 0 14px;
+  color: var(--doc-heading-color);
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+.tpl-doc .tpl-refs li {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 8px;
+  list-style: none;
+  padding-left: 0;
+  line-height: 1.7;
+}
+.tpl-doc .tpl-refs ol { padding-left: 0; }
+
+.tpl-doc .tpl-pullquote {
+  margin: 36px 0;
+  padding: var(--doc-pull-p, 24px 0);
+  text-align: var(--doc-pull-align, center);
+  font-family: var(--doc-pull-font, var(--doc-heading-font));
+  font-size: var(--doc-pull-size, 19px);
+  line-height: 1.7;
+  color: var(--doc-pull-color, var(--doc-heading-color));
+  letter-spacing: var(--doc-pull-tracking, 4px);
+}
+
+.tpl-doc .tpl-figure { margin: var(--doc-fig-m, 28px 0); }
+.tpl-doc .tpl-figure-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--doc-fig-bg, #f5f5f4);
+  border: var(--doc-fig-border, none);
+  border-radius: var(--doc-fig-r, 0);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--doc-fig-text, rgba(0,0,0,0.4));
+  letter-spacing: 1px;
+}
+.tpl-doc .tpl-figure-cap {
+  font-size: 12px;
+  color: var(--doc-fig-cap, var(--doc-fn-color));
+  text-align: var(--doc-fig-cap-align, center);
+  margin-top: 10px;
+  font-style: var(--doc-fig-cap-style, normal);
+}
+
+/* ============================================================== */
+/*  TEMPLATE 1 · 空山 — 极简留白,随笔/散文                          */
+/* ============================================================== */
+.tpl-kongshan {
+  --doc-bg: #ffffff;
+  --doc-padding: 60px 72px;
+  --doc-body-font: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+  --doc-body-size: 15px;
+  --doc-body-lh: 2.0;
+  --doc-body-color: #1a1a1a;
+  --doc-body-tracking: 0.04em;
+
+  --doc-heading-font: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --doc-heading-color: #0a0a0a;
+  --doc-heading-weight: 600;
+  --doc-h1-size: 30px;
+  --doc-h1-mt: 0;
+  --doc-h1-mb: 8px;
+  --doc-h2-size: 18px;
+  --doc-h2-mt: 44px;
+  --doc-h2-mb: 16px;
+  --doc-h3-size: 15px;
+  --doc-h3-mt: 32px;
+  --doc-h3-mb: 12px;
+
+  --doc-para-mb: 22px;
+  --doc-link-color: #0a0a0a;
+  --doc-strong-color: #0a0a0a;
+  --doc-code-bg: #f5f5f4;
+  --doc-code-color: #0a0a0a;
+
+  --doc-quote-p: 4px 0 4px 18px;
+  --doc-quote-m: 24px 0;
+  --doc-quote-border: 1px solid #0a0a0a;
+  --doc-quote-color: #57534e;
+
+  --doc-fn-color: #a8a29e;
+  --doc-refs-border: #e7e5e4;
+
+  --doc-info-bg: #f5f5f4; --doc-info-border: #57534e; --doc-info-color: #292524;
+  --doc-tip-bg: #f5f5f4;  --doc-tip-border: #0a0a0a;  --doc-tip-color: #292524;
+  --doc-warn-bg: #f5f5f4; --doc-warn-border: #292524; --doc-warn-color: #0a0a0a;
+
+  --doc-fig-bg: #f5f5f4;
+  --doc-fig-cap: #a8a29e;
+  --doc-fig-cap-style: italic;
+}
+.tpl-kongshan h1 {
+  font-weight: 500;
+  letter-spacing: 4px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #0a0a0a;
+}
+.tpl-kongshan h1 + .meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #a8a29e;
+  letter-spacing: 2px;
+  margin-bottom: 36px;
+}
+.tpl-kongshan h2 {
+  letter-spacing: 2px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.tpl-kongshan h2::before {
+  content: "—";
+  color: #a8a29e;
+  font-weight: 300;
+}
+.tpl-kongshan hr::before {
+  content: "·  ·  ·";
+  letter-spacing: 10px;
+  color: #d6d3d1;
+  font-size: 14px;
+}
+.tpl-kongshan .tpl-pullquote {
+  font-size: 19px;
+  letter-spacing: 6px;
+  color: #0a0a0a;
+  padding: 32px 0;
+  border-top: 1px solid #e7e5e4;
+  border-bottom: 1px solid #e7e5e4;
+}
+
+/* ============================================================== */
+/*  TEMPLATE 2 · 留白 — 雨后午后,明亮但带情绪(可放志怪/书评)      */
+/* ============================================================== */
+.tpl-liubai {
+  --doc-bg: #f8f8f7;
+  --doc-padding: 60px 64px;
+  --doc-body-font: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+  --doc-body-size: 15px;
+  --doc-body-lh: 2.05;
+  --doc-body-color: #2a2a2a;
+  --doc-body-tracking: 0.04em;
+
+  --doc-heading-font: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --doc-heading-color: #0a0a0a;
+  --doc-heading-weight: 500;
+  --doc-h1-size: 34px;
+  --doc-h1-mt: 0;
+  --doc-h1-mb: 10px;
+  --doc-h2-size: 19px;
+  --doc-h2-mt: 44px;
+  --doc-h2-mb: 18px;
+  --doc-h3-size: 15px;
+  --doc-h3-mt: 32px;
+  --doc-h3-mb: 12px;
+  --doc-heading-tracking: 6px;
+
+  --doc-para-mb: 22px;
+  --doc-link-color: #2d3a32;
+  --doc-strong-color: #0a0a0a;
+  --doc-code-bg: #ebebe8;
+  --doc-code-color: #2d3a32;
+
+  --doc-quote-p: 12px 24px;
+  --doc-quote-m: 28px 0;
+  --doc-quote-bg: #efeeea;
+  --doc-quote-color: #44443f;
+  --doc-quote-style: normal;
+
+  --doc-fn-color: #8a8884;
+  --doc-refs-border: #d8d6d2;
+
+  --doc-info-bg: #eeeeea; --doc-info-border: #2d3a32; --doc-info-color: #2d3a32;
+  --doc-tip-bg: #eeeeea;  --doc-tip-border: #57534e;  --doc-tip-color: #292524;
+  --doc-warn-bg: #ebe6dd; --doc-warn-border: #57534e; --doc-warn-color: #44443f;
+
+  --doc-fig-bg: #e8e8e3;
+  --doc-fig-cap: #8a8884;
+}
+.tpl-liubai {
+  background-image:
+    radial-gradient(ellipse at 30% 0%, rgba(45,58,50,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(45,58,50,0.04) 0%, transparent 50%);
+}
+.tpl-liubai h1 {
+  font-weight: 500;
+  letter-spacing: 8px;
+  text-align: center;
+  padding-bottom: 24px;
+}
+.tpl-liubai h1::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: #2d3a32;
+  margin: 20px auto 0;
+}
+.tpl-liubai h1 + .meta {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #8a8884;
+  margin-bottom: 48px;
+  text-transform: uppercase;
+}
+.tpl-liubai h2 {
+  text-align: center;
+  letter-spacing: 8px;
+  font-weight: 500;
+  margin-top: 56px;
+}
+.tpl-liubai h2::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: #2d3a32;
+  margin: 0 auto 20px;
+  transform: rotate(45deg);
+}
+.tpl-liubai hr::before {
+  content: "❀";
+  color: #2d3a32;
+  font-size: 14px;
+  letter-spacing: 12px;
+  opacity: 0.5;
+}
+.tpl-liubai .tpl-pullquote {
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 6px;
+  color: #2d3a32;
+  padding: 40px 24px;
+  position: relative;
+}
+.tpl-liubai .tpl-pullquote::before,
+.tpl-liubai .tpl-pullquote::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: #2d3a32;
+  margin: 0 auto;
+  opacity: 0.4;
+}
+.tpl-liubai .tpl-pullquote::before { margin-bottom: 24px; }
+.tpl-liubai .tpl-pullquote::after { margin-top: 24px; }
+
+/* ============================================================== */
+/*  TEMPLATE 3 · 方寸 — 卡片分段,教程/工具                         */
+/* ============================================================== */
+.tpl-fangcun {
+  --doc-bg: #ffffff;
+  --doc-padding: 48px 52px;
+  --doc-body-font: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+  --doc-body-size: 14.5px;
+  --doc-body-lh: 1.85;
+  --doc-body-color: #1a1a1a;
+  --doc-body-tracking: 0.02em;
+
+  --doc-heading-font: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --doc-heading-color: #0a0a0a;
+  --doc-heading-weight: 600;
+  --doc-h1-size: 26px;
+  --doc-h1-mt: 0;
+  --doc-h1-mb: 10px;
+  --doc-h2-size: 17px;
+  --doc-h2-mt: 36px;
+  --doc-h2-mb: 14px;
+  --doc-h3-size: 14px;
+  --doc-h3-mt: 24px;
+  --doc-h3-mb: 8px;
+
+  --doc-para-mb: 16px;
+  --doc-li-mb: 6px;
+  --doc-link-color: #0a0a0a;
+  --doc-strong-color: #0a0a0a;
+  --doc-code-bg: #f5f5f4;
+  --doc-code-color: #0a0a0a;
+
+  --doc-quote-p: 14px 18px;
+  --doc-quote-m: 18px 0;
+  --doc-quote-bg: #f5f5f4;
+  --doc-quote-border: 2px solid #0a0a0a;
+  --doc-quote-color: #292524;
+
+  --doc-fn-color: #8a8884;
+  --doc-refs-border: #e7e5e4;
+
+  --doc-info-bg: #f5f5f4; --doc-info-border: #57534e; --doc-info-color: #292524;
+  --doc-tip-bg: #f5f5f4;  --doc-tip-border: #2d3a32;  --doc-tip-color: #2d3a32;
+  --doc-warn-bg: #f5f5f4; --doc-warn-border: #0a0a0a; --doc-warn-color: #0a0a0a;
+
+  --doc-fig-bg: #f5f5f4;
+  --doc-fig-r: 4px;
+}
+.tpl-fangcun h1 {
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  letter-spacing: -0.5px;
+}
+.tpl-fangcun h1::before {
+  content: "■";
+  color: #0a0a0a;
+  font-size: 0.6em;
+  flex-shrink: 0;
+}
+.tpl-fangcun h1 + .meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8a8884;
+  letter-spacing: 1.5px;
+  padding-left: 24px;
+  margin-bottom: 32px;
+}
+.tpl-fangcun h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-weight: 600;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e7e5e4;
+}
+.tpl-fangcun h2::before {
+  content: counter(h2-counter, decimal-leading-zero);
+  counter-increment: h2-counter;
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  color: #a8a29e;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+.tpl-fangcun {
+  counter-reset: h2-counter;
+}
+.tpl-fangcun hr {
+  height: 1px;
+  background: #e7e5e4;
+  margin: 28px 0;
+}
+.tpl-fangcun .tpl-pullquote {
+  background: #0a0a0a;
+  color: #ffffff;
+  padding: 24px 28px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-align: left;
+  line-height: 1.7;
+  border-radius: 4px;
+}
+
+/* ============================================================== */
+/*  TEMPLATE 4 · 凉夜志怪 — 深色,墨绿系,夏夜鬼故事                 */
+/* ============================================================== */
+.tpl-liangye {
+  --doc-bg: #0e1310;
+  --doc-padding: 60px 60px;
+  --doc-body-font: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+  --doc-body-size: 15.5px;
+  --doc-body-lh: 2.05;
+  --doc-body-color: #b8c4b8;
+  --doc-body-tracking: 0.04em;
+
+  --doc-heading-font: "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --doc-heading-color: #d8e2d4;
+  --doc-heading-weight: 400;
+  --doc-h1-size: 36px;
+  --doc-h1-mt: 0;
+  --doc-h1-mb: 12px;
+  --doc-h2-size: 21px;
+  --doc-h2-mt: 48px;
+  --doc-h2-mb: 18px;
+  --doc-h3-size: 16px;
+  --doc-h3-mt: 32px;
+  --doc-h3-mb: 12px;
+  --doc-heading-tracking: 8px;
+
+  --doc-para-mb: 24px;
+  --doc-link-color: #8aab8a;
+  --doc-link-decoration: underline dotted;
+  --doc-strong-color: #d8e2d4;
+  --doc-code-bg: #1a221c;
+  --doc-code-color: #8aab8a;
+
+  --doc-quote-p: 8px 24px;
+  --doc-quote-m: 32px 0;
+  --doc-quote-border: 1px solid #3a4a3e;
+  --doc-quote-color: #98a894;
+  --doc-quote-style: normal;
+
+  --doc-fn-color: #5a6a5a;
+  --doc-refs-border: #2a3530;
+
+  --doc-info-bg: #182220; --doc-info-border: #5a7a6a; --doc-info-color: #a8c4b4;
+  --doc-tip-bg: #182220;  --doc-tip-border: #6a8a7a;  --doc-tip-color: #a8c4b4;
+  --doc-warn-bg: #1f2520; --doc-warn-border: #8aab8a; --doc-warn-color: #c4d4c0;
+
+  --doc-fig-bg: #1a221c;
+  --doc-fig-text: rgba(216,226,212,0.4);
+  --doc-fig-cap: #5a6a5a;
+}
+.tpl-liangye {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(58,74,62,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(45,58,50,0.3) 0%, transparent 60%),
+    repeating-linear-gradient(95deg, transparent 0 28px, rgba(216,226,212,0.012) 28px 29px);
+}
+.tpl-liangye h1 {
+  text-align: center;
+  font-weight: 400;
+  letter-spacing: 14px;
+  padding-bottom: 28px;
+  position: relative;
+  text-shadow: 0 0 28px rgba(216,226,212,0.1);
+}
+.tpl-liangye h1::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: #3a4a3e;
+  margin: 20px auto 0;
+}
+.tpl-liangye h1 + .meta {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 6px;
+  color: #5a6a5a;
+  margin-bottom: 56px;
+  text-transform: uppercase;
+}
+.tpl-liangye h2 {
+  text-align: center;
+  letter-spacing: 10px;
+  font-weight: 400;
+  position: relative;
+}
+.tpl-liangye h2::before, .tpl-liangye h2::after {
+  content: "—";
+  color: #3a4a3e;
+  margin: 0 18px;
+  font-weight: 300;
+}
+.tpl-liangye p:first-of-type {
+  font-size: 1.04em;
+  color: #c8d4c4;
+}
+.tpl-liangye hr::before {
+  content: "❦";
+  color: #5a7a6a;
+  font-size: 14px;
+  letter-spacing: 14px;
+  opacity: 0.6;
+}
+.tpl-liangye .tpl-pullquote {
+  text-align: center;
+  font-style: normal;
+  color: #d8e2d4;
+  font-size: 21px;
+  letter-spacing: 6px;
+  padding: 44px 24px 40px;
+  position: relative;
+}
+.tpl-liangye .tpl-pullquote::before {
+  content: "「";
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  color: #3a4a3e;
+}
+.tpl-liangye .tpl-pullquote::after {
+  content: "」";
+  position: absolute;
+  bottom: 4px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  color: #3a4a3e;
+}
+.tpl-liangye blockquote {
+  background: rgba(58,74,62,0.15);
+}

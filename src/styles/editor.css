@@ -1,0 +1,41 @@
+/* Tiptap / ProseMirror 编辑器自身的 UI 修正 */
+
+.inkblock-editor-content {
+  outline: none;
+  min-height: 60vh;
+}
+.inkblock-editor-content:focus-visible {
+  outline: none;
+}
+
+/* 占位文本(Placeholder 扩展) */
+.inkblock-editor-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--ink-ink-4);
+  pointer-events: none;
+  height: 0;
+}
+
+/* 任务列表样式 */
+.inkblock-editor-content ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0;
+}
+.inkblock-editor-content ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.inkblock-editor-content ul[data-type='taskList'] li > label {
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.inkblock-editor-content ul[data-type='taskList'] li > div {
+  flex: 1;
+}
+
+/* 选区颜色 */
+.inkblock-editor-content ::selection {
+  background: rgba(45, 58, 50, 0.18);
+}

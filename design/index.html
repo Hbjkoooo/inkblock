@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inkblock · 品牌 + 模板 v2</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/brand.css" />
+  <link rel="stylesheet" href="styles/templates.css" />
+  <link rel="stylesheet" href="styles/preview.css" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #f5f5f4; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="artboards/brand.jsx"></script>
+  <script type="text/babel" src="artboards/templates-static.jsx"></script>
+  <script type="text/babel" src="artboards/prototype.jsx"></script>
+
+  <script type="text/babel">
+    const { BrandArtboard, ProtoArtboard, StaticTemplatePreview, SAMPLE_DOC, GHOST_LIGHT_DOC, GHOST_DARK_DOC, TUTORIAL_DOC } = window;
+
+    function App() {
+      return (
+        <DesignCanvas>
+          <DCSection id="brand" title="一 · 品牌定调" subtitle="黑白极简 · Logo 04 字构 · 中式留白">
+            <DCArtboard id="brand-1" label="A · Brand book" width={960} height={1280}>
+              <BrandArtboard />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="templates" title="二 · 四套模板预览" subtitle="同样调性下的四种气质,内容和样张都对应各自的题材">
+            <DCArtboard id="t-kongshan" label="01 · 空山 — 极简留白,随笔/散文" width={680} height={920}>
+              <StaticTemplatePreview tplClass="tpl-kongshan" name="KONGSHAN · 01" zh="空山" mood="雨后山色 · 留白克制 · 横线分章" doc={SAMPLE_DOC} />
+            </DCArtboard>
+            <DCArtboard id="t-liubai" label="02 · 留白 — 雨后午后,明亮志怪/书评" width={680} height={920}>
+              <StaticTemplatePreview tplClass="tpl-liubai" name="LIUBAI · 02" zh="留白" mood="湿木与苔藓 · 居中横线 · 一抹墨绿" doc={GHOST_LIGHT_DOC} />
+            </DCArtboard>
+            <DCArtboard id="t-fangcun" label="03 · 方寸 — 编号分段,教程/工具" width={680} height={920}>
+              <StaticTemplatePreview tplClass="tpl-fangcun" name="FANGCUN · 03" zh="方寸" mood="自动编号 · 横线分隔 · 信息高效" doc={TUTORIAL_DOC} />
+            </DCArtboard>
+            <DCArtboard id="t-liangye" label="04 · 凉夜志怪 — 深色墨绿,夏夜鬼故事" width={680} height={920}>
+              <StaticTemplatePreview tplClass="tpl-liangye" name="LIANGYE · 04" zh="凉夜志怪" mood="深墨绿底 · 你点的那个夏夜专题" doc={GHOST_DARK_DOC} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="proto" title="三 · 可交互原型" subtitle="试试输入、按 / 呼命令、点右上角切模板">
+            <DCArtboard id="proto-1" label="实时预览 · Live preview" width={1280} height={820}>
+              <ProtoArtboard />
+            </DCArtboard>
+          </DCSection>
+
+          <DCPostIt x={40} y={40} width={240}>
+            <strong>v2 修订</strong><br/><br/>
+            按你的反馈:<br/>
+            ① 去米色,改纯白黑墨<br/>
+            ② Logo 用 04 字构<br/>
+            ③ 模板重做 — 凉夜改墨绿系<br/>
+            ④ 新增「留白」雨后明亮志怪<br/><br/>
+            其他保持原样,等你看下感觉。
+          </DCPostIt>
+        </DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
